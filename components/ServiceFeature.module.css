@@ -1,0 +1,139 @@
+.feature {
+  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 40px 80px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.description {
+  font-size: 20px;
+  line-height: 1.8;
+  letter-spacing: -0.3px;
+  margin: 0;
+  opacity: 0.85;
+}
+
+.highlight {
+  font-size: 18px;
+  line-height: 1.7;
+  letter-spacing: -0.2px;
+  margin-top: 8px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.iconWrapper {
+  width: 400px;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.icon {
+  font-size: 200px;
+  display: block;
+  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.1));
+}
+
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 60px;
+    padding: 100px 40px 60px;
+  }
+
+  .illustration {
+    order: -1;
+  }
+
+  .iconWrapper {
+    width: 300px;
+    height: 300px;
+  }
+
+  .icon {
+    font-size: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 100px 20px 60px;
+    gap: 40px;
+  }
+
+  .title {
+    font-size: 48px;
+  }
+
+  .subtitle {
+    font-size: 22px;
+  }
+
+  .description {
+    font-size: 18px;
+  }
+
+  .highlight {
+    font-size: 16px;
+  }
+
+  .iconWrapper {
+    width: 250px;
+    height: 250px;
+  }
+
+  .icon {
+    font-size: 120px;
+  }
+}
+

@@ -1,0 +1,147 @@
+.footer {
+  background: #2C2C2C;
+  color: #CCCCCC;
+  padding: 60px 20px 40px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.mainSection {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  margin-bottom: 50px;
+  padding-bottom: 50px;
+  border-bottom: 1px solid #444444;
+}
+
+.brand {
+  max-width: 300px;
+}
+
+.brandTitle {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.brandTagline {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #AAAAAA;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.linkColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.linkTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 20px;
+  letter-spacing: -0.3px;
+}
+
+.linkList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.linkList li a {
+  color: #CCCCCC;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+.linkList li a:hover {
+  color: var(--main-color);
+}
+
+.companyInfo {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #999999;
+}
+
+.companyName {
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.infoRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.infoRow span {
+  display: inline-block;
+}
+
+.infoRow a {
+  color: #CCCCCC;
+  transition: color 0.2s ease;
+}
+
+.infoRow a:hover {
+  color: var(--main-color);
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 40px 20px 30px;
+  }
+
+  .mainSection {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+  }
+
+  .links {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .brandTitle {
+    font-size: 24px;
+  }
+
+  .linkTitle {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .infoRow {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .infoRow span {
+    display: block;
+  }
+}
+
+
+
+
+
