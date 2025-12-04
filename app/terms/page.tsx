@@ -6,12 +6,12 @@ export default function TermsPage() {
     <div className={styles.container}>
       <div className={styles.content}>
         <h1 className={styles.title}>이용약관</h1>
-        <p className={styles.lastUpdated}>최종 수정일: 2024년 1월 1일</p>
+        <p className={styles.lastUpdated}>최종 수정일: 2025년 12월 1일</p>
 
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>제1조 (목적)</h2>
           <p className={styles.text}>
-            본 약관은 MyHomeVet(이하 "회사")이 제공하는 반려동물 건강 관리 서비스(이하 "서비스")의 이용과 관련하여 회사와 이용자 간의 권리, 의무 및 책임사항, 기타 필요한 사항을 규정함을 목적으로 합니다.
+            본 약관은 마이홈벳AI(이하 "회사")이 제공하는 반려동물 건강 관리 서비스(이하 "서비스")의 이용과 관련하여 회사와 이용자 간의 권리, 의무 및 책임사항, 기타 필요한 사항을 규정함을 목적으로 합니다.
           </p>
         </section>
 
@@ -111,6 +111,24 @@ export default function TermsPage() {
             <li>회사는 회원의 귀책사유로 인한 서비스 이용의 장애에 대하여는 책임을 지지 않습니다.</li>
             <li>회사는 회원이 서비스를 이용하여 기대하는 수익을 상실한 것에 대하여 책임을 지지 않으며, 그 밖의 서비스를 통하여 얻은 자료로 인한 손해에 관하여 책임을 지지 않습니다.</li>
           </ol>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>제11조 (고객센터)</h2>
+          <p className={styles.text}>
+            회사는 이용자의 의견을 소중하게 생각하며, 불편사항이나 문의사항이 있으신 경우 아래의 고객센터로 연락 주시기 바랍니다.
+          </p>
+          <div className={styles.contactBox}>
+            <p><strong>고객센터</strong></p>
+            <p>이메일: cs@myhomevet.ai</p>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>제12조 (약관의 효력 및 변경)</h2>
+          <p className={styles.text}>
+            본 약관은 2025년 12월 1일부터 시행됩니다. 약관의 내용이 변경되는 경우 회사는 변경사항을 시행일자 7일 전부터 공지합니다.
+          </p>
         </section>
 
         <div className={styles.backButton}>
