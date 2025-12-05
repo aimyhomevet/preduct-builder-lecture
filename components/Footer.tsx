@@ -35,7 +35,7 @@ export default function Footer() {
         </div>
 
         <div className={styles.companyInfo}>
-          <p className={styles.companyName}>(주)MyHomeVet</p>
+          <p className={styles.companyName}>마이홈벳AI</p>
           <div className={styles.infoRow}>
             <span>주소: [회사 주소]</span>
             <span>대표자명: [대표자명]</span>
@@ -44,15 +44,15 @@ export default function Footer() {
           <div className={styles.infoRow}>
             <a href="#">사업자정보확인</a>
             <span>|</span>
-            <a href="/terms">이용약관</a>
+            <a href="/terms/policy">이용약관</a>
             <span>|</span>
-            <a href="/privacy">개인정보처리방침</a>
+            <a href="/terms/privacy">개인정보처리방침</a>
+            <span>|</span>
+            <a href="/terms/marketing">마케팅 수신 동의</a>
           </div>
           <div className={styles.infoRow}>
             <span>통신판매업: [통신판매업 신고번호]</span>
-            <span>전자금융분쟁처리 TEL: [전화번호]</span>
-            <span>FAX: [팩스번호]</span>
-            <span>MAIL: [이메일 주소]</span>
+            <span>고객센터: cs@myhomevet.ai</span>
           </div>
         </div>
       </div>
