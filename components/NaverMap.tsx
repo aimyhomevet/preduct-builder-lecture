@@ -35,7 +35,7 @@ interface NaverMapProps {
   apiKey?: string // Client ID (클라이언트 사이드 지도 표시에는 Client ID만 필요)
 }
 
-const NAVER_MAP_URL = 'https://naver.me/Fw7JuKTN'
+const NAVER_MAP_URL = 'https://map.naver.com/p/search/%EA%B9%80%ED%8F%AC24%EC%8B%9C%ED%9E%90%EB%8F%99%EB%AC%BC%EC%9D%98%EB%A3%8C%EC%84%BC%ED%84%B0/place/37615257?c=15.00,0,0,0,dh&isCorrectAnswer=true&placePath=/home?from=map&fromPanelNum=1&additionalHeight=76&timestamp=202512070138&locale=ko&svcName=map_pcv5&searchText=%EA%B9%80%ED%8F%AC24%EC%8B%9C%ED%9E%90%EB%8F%99%EB%AC%BC%EC%9D%98%EB%A3%8C%EC%84%BC%ED%84%B0'
 
 export default function NaverMap({ latitude, longitude, title, apiKey }: NaverMapProps) {
   const mapRef = useRef<HTMLDivElement>(null)

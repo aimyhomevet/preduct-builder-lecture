@@ -1,5 +1,5 @@
 import styles from './page.module.css'
-import NaverMap from '@/components/NaverMap'
+import MapImage from '@/components/MapImage'
 
 export default function TesterPage() {
   return (
@@ -121,11 +121,9 @@ export default function TesterPage() {
                 <p className={styles.rewardLocation}>
                   📍 김포24시힐동물의료센터 (김포 장기동)
                 </p>
-                <NaverMap
-                  latitude={37.64261246}
-                  longitude={126.6792984}
+                <MapImage
                   title="김포24시힐동물의료센터"
-                  apiKey={process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID}
+                  imageUrl="/map-image.png"
                 />
               </div>
             </div>
