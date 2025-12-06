@@ -122,8 +122,8 @@ export default function TesterPage() {
                   📍 김포24시힐동물의료센터 (김포 장기동)
                 </p>
                 <NaverMap
-                  latitude={37.6424}
-                  longitude={126.6690}
+                  latitude={37.64261246}
+                  longitude={126.6792984}
                   title="김포24시힐동물의료센터"
                   apiKey={process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID}
                 />

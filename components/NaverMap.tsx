@@ -35,6 +35,8 @@ interface NaverMapProps {
   apiKey?: string // Client ID (클라이언트 사이드 지도 표시에는 Client ID만 필요)
 }
 
+const NAVER_MAP_URL = 'https://naver.me/Fw7JuKTN'
+
 export default function NaverMap({ latitude, longitude, title, apiKey }: NaverMapProps) {
   const mapRef = useRef<HTMLDivElement>(null)
   const scriptLoaded = useRef(false)
@@ -114,7 +116,7 @@ export default function NaverMap({ latitude, longitude, title, apiKey }: NaverMa
       <div className={styles.mapFallback}>
         <p>지도를 표시하려면 네이버 지도 API 키가 필요합니다.</p>
         <a 
-          href="https://naver.me/Fw7JuKTN" 
+          href={NAVER_MAP_URL} 
           target="_blank" 
           rel="noopener noreferrer"
           className={styles.mapLink}
@@ -144,7 +146,7 @@ export default function NaverMap({ latitude, longitude, title, apiKey }: NaverMa
           </ol>
         </div>
         <a 
-          href="https://naver.me/Fw7JuKTN" 
+          href={NAVER_MAP_URL} 
           target="_blank" 
           rel="noopener noreferrer"
           className={styles.mapLink}
@@ -160,7 +162,7 @@ export default function NaverMap({ latitude, longitude, title, apiKey }: NaverMa
       <div ref={mapRef} className={styles.map} />
       <div className={styles.mapFooter}>
         <a 
-          href="https://naver.me/Fw7JuKTN" 
+          href={NAVER_MAP_URL} 
           target="_blank" 
           rel="noopener noreferrer"
           className={styles.mapLink}
