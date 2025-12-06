@@ -1,0 +1,299 @@
+.container {
+  min-height: 100vh;
+  background: #F5F5F5;
+  padding: 80px 20px;
+}
+
+.content {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  padding: 60px 80px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.title {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: var(--text-gray);
+  margin-bottom: 48px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+.sectionTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.text {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.downloadButtons {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.downloadButton {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: #F8F8F8;
+  border: 2px solid #E5E5E5;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.downloadButton:hover {
+  background: #FFF5F0;
+  border-color: var(--main-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 110, 46, 0.15);
+}
+
+.downloadIcon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.downloadIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.downloadLabel {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.downloadSubtext {
+  font-size: 14px;
+  color: var(--text-gray);
+}
+
+.feedbackBox {
+  background: #F8F8F8;
+  padding: 24px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--main-color);
+}
+
+.feedbackTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.feedbackRequirement {
+  font-size: 14px;
+  color: var(--main-color);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.feedbackDescription {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.periodBox {
+  background: #FFF5F0;
+  padding: 24px;
+  border-radius: 8px;
+  border: 2px solid var(--main-color);
+  text-align: center;
+}
+
+.periodText {
+  font-size: 20px;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.periodSubtext {
+  font-size: 14px;
+  color: var(--text-gray);
+  margin: 0;
+}
+
+.rewardBox {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.rewardItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: #FFF5F0;
+  border-radius: 8px;
+  border: 1px solid #FFE5D6;
+}
+
+.rewardIcon {
+  font-size: 32px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.rewardContent {
+  flex: 1;
+}
+
+.rewardTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.rewardDescription {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.rewardLocation {
+  font-size: 14px;
+  color: var(--text-gray);
+  margin: 0;
+  font-style: italic;
+}
+
+.mapLink {
+  color: var(--main-color);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.mapLink:hover {
+  color: #FF5A1A;
+  text-decoration: underline;
+}
+
+.contactBox {
+  background: #F8F8F8;
+  padding: 24px;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.contactBox p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.contactBox p:last-child {
+  margin-bottom: 0;
+}
+
+.backButton {
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid #E5E5E5;
+  text-align: center;
+}
+
+.backButton a {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--main-color);
+  color: var(--white);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.backButton a:hover {
+  background: #FF5A1A;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 110, 46, 0.3);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 40px 16px;
+  }
+
+  .content {
+    padding: 40px 24px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .sectionTitle {
+    font-size: 20px;
+  }
+
+  .text,
+  .feedbackDescription,
+  .rewardDescription {
+    font-size: 15px;
+  }
+
+  .downloadButtons {
+    flex-direction: column;
+  }
+
+  .downloadButton {
+    padding: 16px 20px;
+  }
+
+  .rewardItem {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .rewardIcon {
+    margin: 0 auto;
+  }
+}
+
