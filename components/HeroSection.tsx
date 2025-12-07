@@ -1,68 +1,27 @@
 'use client'
 
-import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef, useEffect, useState } from 'react'
 import Image from 'next/image'
+import { Apple, QrCode, ChevronDown } from 'lucide-react'
 import styles from './HeroSection.module.css'
 
 export default function HeroSection() {
-  const [scrollProgress, setScrollProgress] = useState(0)
-  const scrollDotRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"]
+  })
 
-  const updateScrollProgress = useCallback(() => {
-    const sections = document.querySelectorAll('[data-scroll-snap]')
-    if (sections.length === 0) return
-
-    const windowHeight = window.innerHeight
-    const scrollTop = window.scrollY
-    const documentHeight = document.documentElement.scrollHeight
-    const totalScrollableHeight = documentHeight - windowHeight
-
-    if (totalScrollableHeight <= 0) {
-      setScrollProgress(0)
-      return
-    }
-
-    // 현재 스크롤 진행률 계산 (0 ~ 1)
-    const progress = Math.min(Math.max(scrollTop / totalScrollableHeight, 0), 1)
-    setScrollProgress(progress)
-
-    // dot 위치 업데이트
-    if (scrollDotRef.current) {
-      const scrollBar = scrollDotRef.current.parentElement
-      if (scrollBar) {
-        const barHeight = scrollBar.clientHeight
-        const dotHeight = scrollDotRef.current.clientHeight
-        const maxTop = barHeight - dotHeight
-        const top = progress * maxTop
-        scrollDotRef.current.style.top = `${top}px`
-      }
-    }
-  }, [])
-
-  useEffect(() => {
-    // 초기 설정
-    updateScrollProgress()
-
-    // 스크롤 이벤트 리스너
-    window.addEventListener('scroll', updateScrollProgress, { passive: true })
-    window.addEventListener('resize', updateScrollProgress)
-
-    return () => {
-      window.removeEventListener('scroll', updateScrollProgress)
-      window.removeEventListener('resize', updateScrollProgress)
-    }
-  }, [updateScrollProgress])
-
-  const backgroundImageUrl = useMemo(
-    () => 'https://images.unsplash.com/photo-1551717743-49959800b1f6?q=80&w=2070&auto=format&fit=crop',
-    []
-  )
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"])
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
 
   return (
-    <section className={styles.hero} data-scroll-snap aria-label="메인 히어로 섹션">
-      <div className={styles.backgroundImage}>
+    <section ref={containerRef} className={styles.hero} data-scroll-snap aria-label="메인 히어로 섹션">
+      <motion.div className={styles.backgroundImage} style={{ y, opacity }}>
+        <div className={styles.gradientOverlay} />
         <Image
-          src={backgroundImageUrl}
+          src="https://images.unsplash.com/photo-1551717743-49959800b1f6?q=80&w=2070&auto=format&fit=crop"
           alt="반려동물과 함께하는 행복한 일상"
           fill
           priority
@@ -70,54 +29,69 @@ export default function HeroSection() {
           style={{ objectFit: 'cover', objectPosition: 'center' }}
           sizes="100vw"
         />
-      </div>
+        <div className={styles.meshGradient} />
+      </motion.div>
+
       <div className={styles.container}>
-        <div className={styles.content}>
+        <motion.div
+          className={styles.content}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
           <h1 className={styles.title}>
-            건강 관리 열정
+            <span className={styles.titleHighlight}>건강 관리 열정</span>
             <br />
             식지 않도록
           </h1>
-          <p className={styles.subtitle}>반려동물,</p>
-          <p className={styles.ctaText}>지금 MyHomeVet됩니다</p>
-        </div>
-        <div className={styles.downloadSection}>
-          <button 
-            className={styles.appStoreBtn}
-            aria-label="App Store에서 다운로드"
+          <motion.p
+            className={styles.subtitle}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
           >
-            <span className={styles.appleIcon} aria-hidden="true">🍎</span>
+            반려동물, <br className={styles.mobileBreak} />
+            <span className={styles.brandText}>지금 MyHomeVet됩니다</span>
+          </motion.p>
+        </motion.div>
+
+        <motion.div
+          className={styles.downloadSection}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.8 }}
+        >
+          <button className={styles.appStoreBtn}>
+            <Apple className={styles.btnIcon} />
             <div className={styles.btnText}>
               <span className={styles.btnSmallText}>Download on the</span>
               <span className={styles.btnLargeText}>App Store</span>
             </div>
           </button>
-          <button 
-            className={styles.googlePlayBtn}
-            aria-label="Google Play에서 다운로드"
-          >
-            <span className={styles.playIcon} aria-hidden="true">▶</span>
-            <div className={styles.btnText}>
-              <span className={styles.btnSmallText}>GET IT ON</span>
-              <span className={styles.btnLargeText}>Google Play</span>
-            </div>
+
+          <button className={styles.googlePlayBtn}>
+            <Image
+              src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Google_Play_Store_badge_EN.svg"
+              alt="Get it on Google Play"
+              width={135}
+              height={40}
+              className={styles.playStoreImage}
+            />
           </button>
-          <button 
-            className={styles.qrBtn}
-            aria-label="QR 코드 표시"
-          >
-            <span className={styles.qrIcon} aria-hidden="true">▦</span>
+
+          <button className={styles.qrBtn}>
+            <QrCode className={styles.qrIcon} />
           </button>
-        </div>
+        </motion.div>
       </div>
-      <div className={styles.scrollIndicator}>
-        <div className={styles.scrollBar}>
-          <div ref={scrollDotRef} className={styles.scrollDot}></div>
-        </div>
-      </div>
-      <div className={styles.scrollDown} aria-label="아래로 스크롤">
-        <span aria-hidden="true">↓</span>
-      </div>
+
+      <motion.div
+        className={styles.scrollDown}
+        animate={{ y: [0, 10, 0] }}
+        transition={{ repeat: Infinity, duration: 2 }}
+      >
+        <ChevronDown size={32} />
+      </motion.div>
     </section>
   )
 }

@@ -1,5 +1,4 @@
 .feature {
-  height: 100vh;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -8,86 +7,72 @@
   overflow: hidden;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  scroll-margin-top: 0;
-  opacity: 0;
-  transform: translateY(50px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-
-.feature.visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .container {
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 120px 60px 80px;
+  padding: 4rem 2rem;
   width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 100px;
+  gap: 6rem;
   align-items: center;
+}
+
+.container.reversed {
+  direction: rtl;
+  /* Simple way to swap grid columns */
+}
+
+.container.reversed .content {
+  direction: ltr;
+  /* Reset text direction */
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  animation: fadeInLeft 0.8s ease-out;
-}
-
-.feature.visible .content {
-  animation: fadeInLeft 0.8s ease-out;
-}
-
-@keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  gap: 1.5rem;
+  z-index: 2;
 }
 
 .title {
-  font-size: clamp(48px, 6vw, 80px);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -3px;
+  letter-spacing: -0.02em;
   margin: 0;
-  background: linear-gradient(135deg, var(--text-dark) 0%, var(--main-color) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .subtitle {
-  font-size: 28px;
+  font-size: 1.5rem;
   font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.5px;
-  margin: 0;
+  color: var(--primary);
   opacity: 0.9;
+  letter-spacing: -0.01em;
 }
 
 .description {
-  font-size: 20px;
-  line-height: 1.8;
-  letter-spacing: -0.3px;
-  margin: 0;
-  opacity: 0.85;
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.line {
+  display: block;
 }
 
 .highlight {
-  font-size: 18px;
-  line-height: 1.7;
-  letter-spacing: -0.2px;
-  margin-top: 8px;
+  margin-top: 1rem;
+  padding: 1.5rem;
+  background: var(--surface-color);
+  border-left: 4px solid var(--primary);
+  border-radius: 0 1rem 1rem 0;
+  box-shadow: var(--shadow-sm);
   font-weight: 500;
-  opacity: 0.9;
+  color: var(--text-primary);
+  font-size: 1.125rem;
 }
 
 .illustration {
@@ -95,22 +80,8 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  animation: fadeInRight 0.8s ease-out;
-}
-
-.feature.visible .illustration {
-  animation: fadeInRight 0.8s ease-out;
-}
-
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  direction: ltr;
+  /* Ensure icon wrapper is always LTR */
 }
 
 .iconWrapper {
@@ -120,40 +91,43 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  background: linear-gradient(135deg, rgba(255, 110, 46, 0.1) 0%, rgba(255, 227, 46, 0.1) 100%);
   border-radius: 50%;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), 
-              0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  background: var(--surface-color);
+  box-shadow:
+    20px 20px 60px #d1d5db,
+    -20px -20px 60px #ffffff;
+}
+
+/* Specific glows for dark backgrounds or just general embellishment */
+.iconGlow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+  height: 120%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 110, 46, 0.1) 0%, transparent 70%);
+  z-index: -1;
+  filter: blur(20px);
 }
 
 .icon {
-  font-size: 200px;
-  display: block;
-  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.1));
-  animation: scaleIn 0.8s ease-out 0.2s both;
-}
-
-.feature.visible .icon {
-  animation: scaleIn 0.8s ease-out 0.2s both;
-}
-
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  width: 150px;
+  height: 150px;
+  color: var(--primary);
+  filter: drop-shadow(0 10px 20px rgba(255, 110, 46, 0.2));
 }
 
 @media (max-width: 1024px) {
   .container {
     grid-template-columns: 1fr;
-    gap: 80px;
-    padding: 100px 50px 60px;
+    gap: 4rem;
+    padding: 6rem 2rem;
+  }
+
+  .container.reversed {
+    direction: ltr;
   }
 
   .illustration {
@@ -166,39 +140,26 @@
   }
 
   .icon {
-    font-size: 150px;
+    width: 100px;
+    height: 100px;
   }
 }
 
 @media (max-width: 768px) {
-  .container {
-    padding: 100px 30px 60px;
-    gap: 50px;
-  }
-
   .title {
-    font-size: 48px;
+    font-size: 2.5rem;
   }
 
   .subtitle {
-    font-size: 22px;
+    font-size: 1.25rem;
   }
 
   .description {
-    font-size: 18px;
-  }
-
-  .highlight {
-    font-size: 16px;
+    font-size: 1rem;
   }
 
   .iconWrapper {
-    width: 250px;
-    height: 250px;
-  }
-
-  .icon {
-    font-size: 120px;
+    width: 240px;
+    height: 240px;
   }
 }
-

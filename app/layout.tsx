@@ -1,5 +1,13 @@
 import type { Metadata } from 'next'
+import { Inter, Noto_Sans_KR } from 'next/font/google'
 import './globals.css'
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const notoSansKr = Noto_Sans_KR({
+  weight: ['300', '400', '500', '700', '900'],
+  subsets: ['latin'],
+  variable: '--font-noto'
+})
 
 export const metadata: Metadata = {
   title: 'MyHomeVet - 반려동물 건강 관리',
@@ -22,8 +30,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="ko">
-      <body>{children}</body>
+    <html lang="ko" className={`${inter.variable} ${notoSansKr.variable}`}>
+      <body className={inter.className}>{children}</body>
     </html>
   )
 }
