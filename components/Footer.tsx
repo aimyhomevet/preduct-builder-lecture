@@ -2,7 +2,7 @@ import styles from './Footer.module.css'
 
 export default function Footer() {
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} role="contentinfo">
       <div className={styles.container}>
         <div className={styles.mainSection}>
           <div className={styles.brand}>
@@ -12,26 +12,26 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className={styles.links}>
+          <nav className={styles.links} aria-label="푸터 네비게이션">
             <div className={styles.linkColumn}>
               <h4 className={styles.linkTitle}>MyHomeVet</h4>
               <ul className={styles.linkList}>
-                <li><a href="#">앱 다운로드</a></li>
+                <li><a href="#hospital-search" aria-label="앱 다운로드">앱 다운로드</a></li>
               </ul>
             </div>
 
             <div className={styles.linkColumn}>
               <h4 className={styles.linkTitle}>서비스</h4>
               <ul className={styles.linkList}>
-                <li><a href="#">AI 건강 상담</a></li>
-                <li><a href="#">병원 예약</a></li>
-                <li><a href="#">병원 찾기</a></li>
-                <li><a href="#">반려동물 관리</a></li>
-                <li><a href="#">진료 기록</a></li>
-                <li><a href="#">건강 알림</a></li>
+                <li><a href="#service-1" aria-label="AI 건강 상담">AI 건강 상담</a></li>
+                <li><a href="#service-2" aria-label="병원 예약">병원 예약</a></li>
+                <li><a href="#hospital-search" aria-label="병원 찾기">병원 찾기</a></li>
+                <li><a href="#service-4" aria-label="반려동물 관리">반려동물 관리</a></li>
+                <li><a href="#service-5" aria-label="진료 기록">진료 기록</a></li>
+                <li><a href="#service-6" aria-label="건강 알림">건강 알림</a></li>
               </ul>
             </div>
-          </div>
+          </nav>
         </div>
 
         <div className={styles.companyInfo}>
@@ -42,17 +42,17 @@ export default function Footer() {
             <span>사업자등록번호: [사업자등록번호]</span>
           </div>
           <div className={styles.infoRow}>
-            <a href="#">사업자정보확인</a>
-            <span>|</span>
-            <a href="/terms/policy">이용약관</a>
-            <span>|</span>
-            <a href="/terms/privacy">개인정보처리방침</a>
-            <span>|</span>
-            <a href="/terms/marketing">마케팅 수신 동의</a>
+            <a href="#" aria-label="사업자정보확인">사업자정보확인</a>
+            <span aria-hidden="true">|</span>
+            <a href="/terms/policy" aria-label="이용약관">이용약관</a>
+            <span aria-hidden="true">|</span>
+            <a href="/terms/privacy" aria-label="개인정보처리방침">개인정보처리방침</a>
+            <span aria-hidden="true">|</span>
+            <a href="/terms/marketing" aria-label="마케팅 수신 동의">마케팅 수신 동의</a>
           </div>
           <div className={styles.infoRow}>
             <span>통신판매업: [통신판매업 신고번호]</span>
-            <span>고객센터: cs@myhomevet.ai</span>
+            <span>고객센터: <a href="mailto:cs@myhomevet.ai" aria-label="고객센터 이메일">cs@myhomevet.ai</a></span>
           </div>
         </div>
       </div>

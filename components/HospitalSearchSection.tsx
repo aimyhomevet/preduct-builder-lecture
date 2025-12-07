@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
+import { useIntersectionObserver } from '@/hooks/useIntersectionObserver'
 import styles from './HospitalSearchSection.module.css'
 
 // 목업 데이터: 동물병원 목록
@@ -97,6 +98,20 @@ export default function HospitalSearchSection() {
   const [showResults, setShowResults] = useState(false)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const resultsRef = useRef<HTMLDivElement>(null)
+  const { elementRef, hasIntersected } = useIntersectionObserver({
+    threshold: 0.1,
+    rootMargin: '0px',
+    triggerOnce: true,
+  })
+
+  const filterHospitals = useCallback((query: string) => {
+    const lowerQuery = query.toLowerCase().trim()
+    return mockHospitals.filter(
+      (hospital) =>
+        hospital.name.toLowerCase().includes(lowerQuery) ||
+        hospital.address.toLowerCase().includes(lowerQuery)
+    )
+  }, [])
 
   // 자동검색 기능
   useEffect(() => {
@@ -119,39 +134,34 @@ export default function HospitalSearchSection() {
     
     // 디바운싱: 300ms 후 검색 실행
     const timeoutId = setTimeout(() => {
-      const query = searchQuery.toLowerCase().trim()
-      const filtered = mockHospitals.filter(
-        (hospital) =>
-          hospital.name.toLowerCase().includes(query) ||
-          hospital.address.toLowerCase().includes(query)
-      )
+      const filtered = filterHospitals(searchQuery)
       setSearchResults(filtered)
       setShowResults(true)
       setIsSearching(false)
     }, 300)
 
     return () => clearTimeout(timeoutId)
-  }, [searchQuery, selectedHospital])
+  }, [searchQuery, selectedHospital, filterHospitals])
+
+  const handleClickOutside = useCallback((event: MouseEvent) => {
+    if (
+      resultsRef.current &&
+      !resultsRef.current.contains(event.target as Node) &&
+      searchInputRef.current &&
+      !searchInputRef.current.contains(event.target as Node)
+    ) {
+      setSearchResults([])
+      setShowResults(false)
+    }
+  }, [])
 
   // 검색 결과 외부 클릭 시 닫기
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        resultsRef.current &&
-        !resultsRef.current.contains(event.target as Node) &&
-        searchInputRef.current &&
-        !searchInputRef.current.contains(event.target as Node)
-      ) {
-        setSearchResults([])
-        setShowResults(false)
-      }
-    }
-
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
+  }, [handleClickOutside])
 
-  const handleSelectHospital = (hospital: Hospital, event?: React.MouseEvent) => {
+  const handleSelectHospital = useCallback((hospital: Hospital, event?: React.MouseEvent) => {
     if (event) {
       event.preventDefault()
       event.stopPropagation()
@@ -167,20 +177,28 @@ export default function HospitalSearchSection() {
     setTimeout(() => {
       searchInputRef.current?.blur()
     }, 0)
-  }
+  }, [])
 
-  const handleClearSelection = () => {
+  const handleClearSelection = useCallback(() => {
     setSelectedHospital(null)
     setSearchQuery('')
     setSearchResults([])
     setShowResults(false)
     searchInputRef.current?.focus()
-  }
+  }, [])
+
+  const memoizedResults = useMemo(() => searchResults, [searchResults])
 
   return (
-    <section id="hospital-search" className={styles.section} data-scroll-snap>
+    <section 
+      id="hospital-search" 
+      ref={elementRef as React.RefObject<HTMLElement>}
+      className={`${styles.section} ${hasIntersected ? styles.visible : ''}`} 
+      data-scroll-snap
+      aria-labelledby="hospital-search-title"
+    >
       <div className={styles.container}>
-        <h2 className={styles.title}>동물병원 검색</h2>
+        <h2 id="hospital-search-title" className={styles.title}>동물병원 검색</h2>
         <p className={styles.description}>
           동물병원을 검색하여 등록된 진료내역서와 사용자 정보를 확인하세요
         </p>
@@ -194,33 +212,46 @@ export default function HospitalSearchSection() {
               placeholder="동물병원 이름 또는 주소를 입력하세요"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="동물병원 검색 입력"
+              aria-describedby="search-description"
+              aria-expanded={showResults && searchResults.length > 0}
+              aria-controls="search-results"
               onFocus={() => {
                 if (selectedHospital) {
                   setSelectedHospital(null)
                 }
                 if (searchQuery.trim() && !selectedHospital) {
-                  const query = searchQuery.toLowerCase().trim()
-                  const filtered = mockHospitals.filter(
-                    (hospital) =>
-                      hospital.name.toLowerCase().includes(query) ||
-                      hospital.address.toLowerCase().includes(query)
-                  )
+                  const filtered = filterHospitals(searchQuery)
                   setSearchResults(filtered)
                   setShowResults(true)
                 }
               }}
             />
             {searchQuery && (
-              <button className={styles.clearButton} onClick={handleClearSelection}>
-                ✕
+              <button 
+                className={styles.clearButton} 
+                onClick={handleClearSelection}
+                aria-label="검색어 지우기"
+              >
+                <span aria-hidden="true">✕</span>
               </button>
             )}
-            {isSearching && <div className={styles.loading}>검색 중...</div>}
+            {isSearching && (
+              <div className={styles.loading} role="status" aria-live="polite">
+                검색 중...
+              </div>
+            )}
           </div>
 
-          {showResults && searchResults.length > 0 && !selectedHospital && (
-            <div ref={resultsRef} className={styles.results}>
-              {searchResults.map((hospital) => (
+          {showResults && memoizedResults.length > 0 && !selectedHospital && (
+            <div 
+              ref={resultsRef} 
+              id="search-results"
+              className={styles.results}
+              role="listbox"
+              aria-label="검색 결과"
+            >
+              {memoizedResults.map((hospital) => (
                 <div
                   key={hospital.id}
                   className={styles.resultItem}

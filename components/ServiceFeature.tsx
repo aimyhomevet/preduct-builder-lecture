@@ -1,5 +1,7 @@
 'use client'
 
+import { useMemo } from 'react'
+import { useIntersectionObserver } from '@/hooks/useIntersectionObserver'
 import styles from './ServiceFeature.module.css'
 
 interface ServiceFeatureProps {
@@ -21,32 +23,47 @@ export default function ServiceFeature({
   bgColor,
   textColor = '#333333'
 }: ServiceFeatureProps) {
+  const { elementRef, hasIntersected } = useIntersectionObserver({
+    threshold: 0.2,
+    rootMargin: '0px',
+    triggerOnce: true,
+  })
+
+  const descriptionLines = useMemo(() => description.split('\n'), [description])
+  const highlightLines = useMemo(() => highlight.split('\n'), [highlight])
+
   return (
-    <section className={styles.feature} style={{ backgroundColor: bgColor, color: textColor }} data-scroll-snap>
+    <section 
+      ref={elementRef as React.RefObject<HTMLElement>}
+      className={`${styles.feature} ${hasIntersected ? styles.visible : ''}`} 
+      style={{ backgroundColor: bgColor, color: textColor }} 
+      data-scroll-snap
+      aria-labelledby={`feature-title-${title}`}
+    >
       <div className={styles.container}>
         <div className={styles.content}>
-          <h2 className={styles.title}>{title}</h2>
+          <h2 id={`feature-title-${title}`} className={styles.title}>{title}</h2>
           <p className={styles.subtitle}>{subtitle}</p>
           <p className={styles.description}>
-            {description.split('\n').map((line, idx) => (
+            {descriptionLines.map((line, idx) => (
               <span key={idx}>
                 {line}
-                {idx < description.split('\n').length - 1 && <br />}
+                {idx < descriptionLines.length - 1 && <br />}
               </span>
             ))}
           </p>
           <div className={styles.highlight}>
-            {highlight.split('\n').map((line, idx) => (
+            {highlightLines.map((line, idx) => (
               <span key={idx}>
                 {line}
-                {idx < highlight.split('\n').length - 1 && <br />}
+                {idx < highlightLines.length - 1 && <br />}
               </span>
             ))}
           </div>
         </div>
         <div className={styles.illustration}>
           <div className={styles.iconWrapper}>
-            <span className={styles.icon}>{icon}</span>
+            <span className={styles.icon} aria-hidden="true">{icon}</span>
           </div>
         </div>
       </div>

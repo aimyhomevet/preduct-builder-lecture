@@ -1,7 +1,7 @@
 .section {
-  background: #FFFFFF;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%);
   color: var(--text-dark);
-  padding: 80px 20px;
+  padding: 100px 40px;
   height: 100vh;
   min-height: 100vh;
   display: flex;
@@ -12,10 +12,18 @@
   scroll-snap-align: start;
   scroll-snap-stop: always;
   scroll-margin-top: 0;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .container {
-  max-width: 900px;
+  max-width: 1200px;
   margin: 0 auto;
   width: 100%;
   position: relative;
@@ -23,12 +31,16 @@
 }
 
 .title {
-  font-size: 48px;
-  font-weight: 700;
-  margin-bottom: 16px;
-  letter-spacing: -1px;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+  margin-bottom: 24px;
+  letter-spacing: -2px;
   text-align: center;
   color: var(--text-dark);
+  background: linear-gradient(135deg, var(--text-dark) 0%, var(--main-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .description {
@@ -52,20 +64,24 @@
 
 .searchInput {
   width: 100%;
-  padding: 18px 50px 18px 24px;
-  font-size: 16px;
+  padding: 20px 60px 20px 28px;
+  font-size: 17px;
   border: none;
   border-radius: 50px;
-  background: var(--white);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
   color: var(--text-dark);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12),
+              0 0 0 1px rgba(255, 110, 46, 0.1) inset;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .searchInput:focus {
   outline: none;
-  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 12px 40px rgba(255, 110, 46, 0.2),
+              0 0 0 3px rgba(255, 110, 46, 0.1);
   transform: translateY(-2px);
+  background: rgba(255, 255, 255, 1);
 }
 
 .searchInput::placeholder {
@@ -102,23 +118,27 @@
 
 .results {
   position: absolute;
-  top: calc(100% + 10px);
+  top: calc(100% + 12px);
   left: 0;
   right: 0;
-  background: var(--white);
-  border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  max-height: 400px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15),
+              0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+  max-height: 450px;
   overflow-y: auto;
   z-index: 10;
   margin-top: 8px;
+  border: 1px solid rgba(255, 110, 46, 0.1);
 }
 
 .resultItem {
-  padding: 20px 24px;
-  border-bottom: 1px solid #f0f0f0;
+  padding: 22px 28px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
 }
 
 .resultItem:last-child {
@@ -126,7 +146,9 @@
 }
 
 .resultItem:hover {
-  background-color: #f8f8f8;
+  background: linear-gradient(90deg, rgba(255, 110, 46, 0.05) 0%, transparent 100%);
+  transform: translateX(4px);
+  padding-left: 32px;
 }
 
 .resultName {
@@ -164,12 +186,15 @@
 }
 
 .detailCard {
-  background: var(--white);
-  border-radius: 20px;
-  padding: 32px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15),
+              0 0 0 1px rgba(255, 110, 46, 0.1) inset;
   color: var(--text-dark);
-  animation: slideUp 0.3s ease;
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.8);
 }
 
 @keyframes slideUp {
@@ -248,9 +273,19 @@
 
 .statItem {
   text-align: center;
-  padding: 16px;
-  background: linear-gradient(135deg, rgba(255, 110, 46, 0.1), rgba(255, 227, 46, 0.1));
-  border-radius: 12px;
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(255, 110, 46, 0.08), rgba(255, 227, 46, 0.08));
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 110, 46, 0.15);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.statItem:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(255, 110, 46, 0.15);
+  background: linear-gradient(135deg, rgba(255, 110, 46, 0.12), rgba(255, 227, 46, 0.12));
 }
 
 .statValue {
@@ -268,7 +303,7 @@
 
 @media (max-width: 768px) {
   .section {
-    padding: 60px 20px;
+    padding: 80px 30px;
     min-height: 100vh;
     height: auto;
   }

@@ -1,11 +1,23 @@
 .footer {
-  background: #2C2C2C;
+  background: linear-gradient(180deg, #1A1A1A 0%, #2C2C2C 100%);
   color: #CCCCCC;
-  padding: 60px 20px 40px;
+  padding: 80px 40px 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 110, 46, 0.3), transparent);
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
 }
 
@@ -23,11 +35,15 @@
 }
 
 .brandTitle {
-  font-size: 28px;
-  font-weight: 700;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
   color: var(--white);
-  margin-bottom: 12px;
-  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--white) 0%, var(--main-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .brandTagline {
@@ -65,11 +81,29 @@
 .linkList li a {
   color: #CCCCCC;
   font-size: 15px;
-  transition: color 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-block;
+  position: relative;
 }
 
 .linkList li a:hover {
   color: var(--main-color);
+  transform: translateX(4px);
+}
+
+.linkList li a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--main-color);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.linkList li a:hover::after {
+  width: 100%;
 }
 
 .companyInfo {
@@ -140,6 +174,7 @@
     display: block;
   }
 }
+
 
 
 
