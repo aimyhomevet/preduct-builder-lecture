@@ -52,7 +52,7 @@ export default function Footer() {
           </div>
           <div className={styles.infoRow}>
             <span>통신판매업: [통신판매업 신고번호]</span>
-            <span>고객센터: <a href="mailto:cs@myhomevet.ai" aria-label="고객센터 이메일">cs@myhomevet.ai</a></span>
+            <span>고객센터: <a href="mailto:support@myhomevet.ai" aria-label="고객센터 이메일">support@myhomevet.ai</a></span>
           </div>
         </div>
       </div>

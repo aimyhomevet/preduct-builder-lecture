@@ -78,7 +78,7 @@ export default function MarketingPage() {
               <ul className={styles.subList}>
                 <li>이메일 하단의 '수신거부' 링크 클릭</li>
                 <li>앱 내 설정 메뉴에서 마케팅 수신 동의 해제</li>
-                <li>고객센터(cs@myhomevet.ai)로 수신 거부 요청</li>
+                <li>고객센터(support@myhomevet.ai)로 수신 거부 요청</li>
                 <li>SMS 수신거부 문자 회신</li>
               </ul>
             </li>
@@ -113,7 +113,7 @@ export default function MarketingPage() {
           </p>
           <div className={styles.contactBox}>
             <p><strong>고객센터</strong></p>
-            <p>이메일: cs@myhomevet.ai</p>
+            <p>이메일: support@myhomevet.ai</p>
           </div>
         </section>
 
