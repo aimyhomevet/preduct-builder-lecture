@@ -4,6 +4,7 @@ import ServiceFeature from '@/components/ServiceFeature'
 import HospitalSearchSection from '@/components/HospitalSearchSection'
 import Footer from '@/components/Footer'
 import ScrollSnap from '@/components/ScrollSnap'
+import TesterPopup from '@/components/TesterPopup'
 
 const services = [
   {
@@ -71,6 +72,7 @@ const services = [
 export default function Home() {
   return (
     <>
+      <TesterPopup />
       <ScrollSnap />
       <Header />
       <main>
