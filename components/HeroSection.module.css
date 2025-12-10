@@ -116,8 +116,7 @@
 }
 
 .appStoreBtn,
-.googlePlayBtn,
-.qrBtn {
+.googlePlayBtn {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -128,12 +127,11 @@
   box-shadow: var(--shadow-md);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
-  height: 60px;
+  min-height: 60px;
 }
 
 .appStoreBtn:hover,
-.googlePlayBtn:hover,
-.qrBtn:hover {
+.googlePlayBtn:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-xl);
   border-color: var(--primary-light);
@@ -143,6 +141,7 @@
   width: 24px;
   height: 24px;
   color: var(--text-primary);
+  flex-shrink: 0;
 }
 
 .playStoreImage {
@@ -159,24 +158,14 @@
 .btnSmallText {
   font-size: 0.75rem;
   color: var(--text-light);
+  white-space: nowrap;
 }
 
 .btnLargeText {
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--text-primary);
-}
-
-.qrBtn {
-  width: 60px;
-  justify-content: center;
-  padding: 0;
-}
-
-.qrIcon {
-  width: 28px;
-  height: 28px;
-  color: var(--text-primary);
+  white-space: nowrap;
 }
 
 .scrollDown {
@@ -204,11 +193,15 @@
 
   .downloadSection {
     margin-bottom: 2rem;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 320px;
   }
 
   .appStoreBtn,
   .googlePlayBtn {
-    flex: 1;
+    width: 100%;
     justify-content: center;
   }
 }

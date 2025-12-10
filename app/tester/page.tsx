@@ -114,6 +114,9 @@ export default function TesterPage() {
             <p className={styles.periodSubtext}>
               피드백은 기간 내에 제출해 주시기 바랍니다.
             </p>
+            <p className={styles.periodSubtext} style={{ marginTop: '12px', color: '#FF5A1A', fontWeight: 600 }}>
+              ※ 테스트 기간 중 등록된 정보는 정식 출시 시 초기화됩니다.
+            </p>
           </div>
         </section>
 
