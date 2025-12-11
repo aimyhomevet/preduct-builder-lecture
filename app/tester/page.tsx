@@ -22,7 +22,7 @@ export default function TesterPage() {
           <h2 className={styles.sectionTitle}>다운로드</h2>
           <div className={styles.downloadButtons}>
             <a
-              href="https://s3.ap-northeast-2.amazonaws.com/www.nawaplay.com/myhomevet-ai/app-myhomevet-ai-debug_251207.apk"
+              href="https://s3.ap-northeast-2.amazonaws.com/www.nawaplay.com/myhomevet-ai/app-myhomevet-ai-debug_251211.apk"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.downloadButton}
