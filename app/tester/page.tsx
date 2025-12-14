@@ -112,7 +112,7 @@ export default function TesterPage() {
               <strong>사용일로부터 2025년 1월 19일까지</strong>
             </p>
             <p className={styles.periodSubtext}>
-              피드백은 기간 내에 제출해 주시기 바랍니다.
+              피드백과 설문지는 기간내에 제출해 주시기 바랍니다.
             </p>
             <p className={styles.periodSubtext} style={{ marginTop: '12px', color: '#FF5A1A', fontWeight: 600 }}>
               ※ 테스트 기간 중 등록된 정보는 정식 출시 시 초기화됩니다.
@@ -137,7 +137,7 @@ export default function TesterPage() {
               <div className={styles.rewardContent}>
                 <h3 className={styles.rewardTitle}>병원 내방 고객</h3>
                 <p className={styles.rewardDescription}>
-                  진료비 할인 20% 또는 영양제 제공
+                  진료비 할인 20%(1회 한정) 또는 영양제 제공
                 </p>
                 <p className={styles.rewardLocation}>
                   📍 김포24시힐동물의료센터 (김포 장기동)

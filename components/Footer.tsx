@@ -37,9 +37,9 @@ export default function Footer() {
         <div className={styles.companyInfo}>
           <p className={styles.companyName}>마이홈벳AI</p>
           <div className={styles.infoRow}>
-            <span>주소: [회사 주소]</span>
-            <span>대표자명: [대표자명]</span>
-            <span>사업자등록번호: [사업자등록번호]</span>
+            <span>주소: 서울특별시 강서구 화곡로 416, 628호(등촌동, 가양역 더스카이밸리5차 지식산업센터)</span>
+            <span>대표자명: 이동근</span>
+            <span>사업자등록번호: 618-02-75970</span>
           </div>
           <div className={styles.infoRow}>
             <a href="#" aria-label="사업자정보확인">사업자정보확인</a>
@@ -51,7 +51,6 @@ export default function Footer() {
             <a href="/terms/marketing" aria-label="마케팅 수신 동의">마케팅 수신 동의</a>
           </div>
           <div className={styles.infoRow}>
-            <span>통신판매업: [통신판매업 신고번호]</span>
             <span>고객센터: <a href="mailto:support@myhomevet.ai" aria-label="고객센터 이메일">support@myhomevet.ai</a></span>
           </div>
         </div>

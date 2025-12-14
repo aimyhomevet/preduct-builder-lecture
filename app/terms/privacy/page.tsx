@@ -79,7 +79,7 @@ export default function PrivacyPage() {
             <p><strong>개인정보 보호 책임자</strong></p>
             <p>이름: 이동근</p>
             <p>연락처: 이메일: moveroot@myhomevet.ai</p>
-            <p>전화: +82-10-9889-xxxx</p>
+            <p>전화: 070-7954-2252</p>
           </div>
         </section>
 
