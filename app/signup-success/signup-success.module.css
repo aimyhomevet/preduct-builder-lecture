@@ -45,13 +45,12 @@
     animation: float 25s infinite ease-in-out reverse;
 }
 
-.card {
+.contentContainer {
     position: relative;
     z-index: 10;
     width: 100%;
     max-width: 480px;
     padding: 3rem 2rem;
-    border-radius: 2rem;
     text-align: center;
 }
 
