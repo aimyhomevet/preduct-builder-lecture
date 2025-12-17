@@ -40,6 +40,7 @@ export default function Footer() {
             <span>주소: 서울특별시 강서구 화곡로 416, 628호(등촌동, 가양역 더스카이밸리5차 지식산업센터)</span>
             <span>대표자명: 이동근</span>
             <span>사업자등록번호: 618-02-75970</span>
+            <span>위치정보관리책임자: 이동근</span>
           </div>
           <div className={styles.infoRow}>
             <a href="#" aria-label="사업자정보확인">사업자정보확인</a>
@@ -47,6 +48,8 @@ export default function Footer() {
             <a href="/terms/policy" aria-label="이용약관">이용약관</a>
             <span aria-hidden="true">|</span>
             <a href="/terms/privacy" aria-label="개인정보처리방침">개인정보처리방침</a>
+            <span aria-hidden="true">|</span>
+            <a href="/terms/location" aria-label="위치기반서비스 이용약관">위치기반서비스 이용약관</a>
             <span aria-hidden="true">|</span>
             <a href="/terms/marketing" aria-label="마케팅 수신 동의">마케팅 수신 동의</a>
           </div>
