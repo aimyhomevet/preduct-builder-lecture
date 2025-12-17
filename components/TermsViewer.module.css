@@ -100,3 +100,20 @@
 .contentContainer {
     margin-top: 20px;
 }
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .pageTitle {
+        font-size: 24px;
+    }
+
+    .versionSelector {
+        min-width: auto;
+        width: 100%;
+    }
+}
