@@ -34,7 +34,7 @@ export default function TesterPage() {
               </span>
               <div>
                 <div className={styles.downloadLabel}>Android</div>
-                <div className={styles.downloadSubtext}>APK 다운로드</div>
+                <div className={styles.downloadSubtext}>APK 다운로드 (ver 2026.12.16)</div>
               </div>
             </a>
             <a
@@ -50,7 +50,7 @@ export default function TesterPage() {
               </span>
               <div>
                 <div className={styles.downloadLabel}>iOS</div>
-                <div className={styles.downloadSubtext}>TestFlight 참여</div>
+                <div className={styles.downloadSubtext}>TestFlight 참여 (ver 2026.12.16)</div>
               </div>
             </a>
           </div>
