@@ -1,106 +1,78 @@
-:root {
-  /* Brand Colors */
-  --primary: #FF6E2E;
-  /* Original Orange */
-  --primary-light: #FF8F5E;
-  --primary-dark: #E55515;
-  --secondary: #FFE32E;
-  /* Original Yellow */
+@import "tailwindcss";
 
-  /* Modern Palette */
-  --accent-purple: #8B5CF6;
-  --accent-blue: #3B82F6;
-  --accent-teal: #10B981;
+@theme {
+  --color-primary-DEFAULT: #FF6E2E;
+  --color-primary-light: #FF8F5E;
+  --color-primary-dark: #E55515;
+  --color-secondary-DEFAULT: #FFE32E;
+  --color-accent-purple: #8B5CF6;
+  --color-accent-blue: #3B82F6;
+  --color-accent-teal: #10B981;
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #1E293B;
+  --color-text-secondary: #64748B;
+  --color-text-light: #94A3B8;
+  --color-border: hsl(var(--border, 214.3 31.8% 91.4%));
+  /* Fallback added */
+  --color-input: hsl(var(--input, 214.3 31.8% 91.4%));
+  --color-ring: hsl(var(--ring, 215 20.2% 65.1%));
+  --color-foreground: hsl(var(--foreground, 222.2 47.4% 11.2%));
 
-  /* Neutrals */
-  --bg-color: #F8FAFC;
-  --surface-color: #FFFFFF;
-  --text-primary: #1E293B;
-  --text-secondary: #64748B;
-  --text-light: #94A3B8;
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
 
-  /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #FF6E2E 0%, #FF9F43 100%);
-  --gradient-warm: linear-gradient(135deg, #FF9966 0%, #FF5E62 100%);
-  --gradient-cool: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --font-sans: var(--font-inter), var(--font-noto), sans-serif;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  --shadow-glow: 0 0 20px rgba(255, 110, 46, 0.3);
+  --animate-meshFloat: meshFloat 20s infinite alternate;
+  --animate-slideIn: slideIn 0.3s ease-out;
 
-  /* Legacy Aliases for Backward Compatibility */
-  --main-color: var(--primary);
-  --sub-color: var(--secondary);
-  --white: var(--surface-color);
-  --text-dark: var(--text-primary);
-  --text-gray: var(--text-secondary);
-  --bg-light: var(--bg-color);
+  @keyframes meshFloat {
+    0% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+
+    100% {
+      transform: translate(-20px, -20px) rotate(5deg);
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-sans antialiased leading-relaxed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold leading-tight tracking-tighter;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
-  overflow-x: hidden;
-}
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-md border border-white/50;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  }
 
-body {
-  font-family: 'Inter', 'Noto Sans KR', sans-serif;
-  color: var(--text-primary);
-  background-color: var(--bg-color);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Typography */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-/* Utilities */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-.glass-panel {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
-}
-
-/* Hide scrollbar for cleaner look */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  .container-custom {
+    @apply max-w-[1200px] mx-auto px-6;
+  }
 }

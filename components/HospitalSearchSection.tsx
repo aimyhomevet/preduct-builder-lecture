@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver'
-import styles from './HospitalSearchSection.module.css'
+import clsx from 'clsx'
 
 // 목업 데이터: 동물병원 목록
 const mockHospitals = [
@@ -131,7 +131,7 @@ export default function HospitalSearchSection() {
     }
 
     setIsSearching(true)
-    
+
     // 디바운싱: 300ms 후 검색 실행
     const timeoutId = setTimeout(() => {
       const filtered = filterHospitals(searchQuery)
@@ -190,25 +190,28 @@ export default function HospitalSearchSection() {
   const memoizedResults = useMemo(() => searchResults, [searchResults])
 
   return (
-    <section 
-      id="hospital-search" 
+    <section
+      id="hospital-search"
       ref={elementRef as React.RefObject<HTMLElement>}
-      className={`${styles.section} ${hasIntersected ? styles.visible : ''}`} 
+      className={clsx(
+        "min-h-screen py-20 flex items-center justify-center relative overflow-hidden bg-background text-text-primary snap-start snap-always transition-all duration-1000 ease-out",
+        hasIntersected ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+      )}
       data-scroll-snap
       aria-labelledby="hospital-search-title"
     >
-      <div className={styles.container}>
-        <h2 id="hospital-search-title" className={styles.title}>동물병원 검색</h2>
-        <p className={styles.description}>
+      <div className="max-w-[800px] w-full mx-auto px-5 relative z-10 text-center">
+        <h2 id="hospital-search-title" className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tighter text-text-primary">동물병원 검색</h2>
+        <p className="text-lg md:text-xl text-text-secondary mb-12">
           동물병원을 검색하여 등록된 진료내역서와 사용자 정보를 확인하세요
         </p>
 
-        <div className={styles.searchContainer}>
-          <div className={styles.searchBox}>
+        <div className="relative max-w-[600px] mx-auto">
+          <div className="relative">
             <input
               ref={searchInputRef}
               type="text"
-              className={styles.searchInput}
+              className="w-full px-6 py-4 rounded-full border border-gray-200 shadow-lg text-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder:text-gray-400 bg-surface text-text-primary pl-6 pr-12"
               placeholder="동물병원 이름 또는 주소를 입력하세요"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -228,42 +231,42 @@ export default function HospitalSearchSection() {
               }}
             />
             {searchQuery && (
-              <button 
-                className={styles.clearButton} 
+              <button
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition-colors"
                 onClick={handleClearSelection}
                 aria-label="검색어 지우기"
               >
-                <span aria-hidden="true">✕</span>
+                <span aria-hidden="true" className="block w-4 h-4 leading-none text-xl">×</span>
               </button>
             )}
             {isSearching && (
-              <div className={styles.loading} role="status" aria-live="polite">
+              <div className="absolute right-12 top-1/2 -translate-y-1/2 text-sm text-primary" role="status" aria-live="polite">
                 검색 중...
               </div>
             )}
           </div>
 
           {showResults && memoizedResults.length > 0 && !selectedHospital && (
-            <div 
-              ref={resultsRef} 
+            <div
+              ref={resultsRef}
               id="search-results"
-              className={styles.results}
+              className="absolute top-full left-0 right-0 mt-4 bg-surface rounded-2xl shadow-xl border border-gray-100 overflow-hidden z-20 max-h-[400px] overflow-y-auto"
               role="listbox"
               aria-label="검색 결과"
             >
               {memoizedResults.map((hospital) => (
                 <div
                   key={hospital.id}
-                  className={styles.resultItem}
+                  className="p-4 border-b border-gray-50 last:border-0 hover:bg-gray-50 cursor-pointer text-left transition-colors"
                   onClick={(e) => handleSelectHospital(hospital, e)}
                   onMouseDown={(e) => {
                     e.preventDefault()
                     handleSelectHospital(hospital, e)
                   }}
                 >
-                  <div className={styles.resultName}>{hospital.name}</div>
-                  <div className={styles.resultAddress}>{hospital.address}</div>
-                  <div className={styles.resultInfo}>
+                  <div className="font-bold text-text-primary text-lg mb-1">{hospital.name}</div>
+                  <div className="text-text-secondary text-sm mb-2">{hospital.address}</div>
+                  <div className="text-xs text-primary font-medium bg-primary/10 inline-block px-2 py-1 rounded">
                     등록 건수: {hospital.registeredCount.toLocaleString()}건
                   </div>
                 </div>
@@ -272,45 +275,45 @@ export default function HospitalSearchSection() {
           )}
 
           {showResults && searchQuery && searchResults.length === 0 && !isSearching && !selectedHospital && (
-            <div className={styles.noResults}>검색 결과가 없습니다.</div>
+            <div className="absolute top-full left-0 right-0 mt-4 bg-surface rounded-2xl shadow-xl border border-gray-100 p-6 text-text-secondary z-20">No Search Results</div>
           )}
         </div>
 
         {selectedHospital && (
-          <div className={styles.detailCard}>
-            <div className={styles.detailHeader}>
-              <h3 className={styles.detailTitle}>{selectedHospital.name}</h3>
-              <button className={styles.closeButton} onClick={handleClearSelection}>
-                ✕
+          <div className="mt-8 bg-surface rounded-3xl shadow-2xl p-8 border border-gray-100 text-left relative overflow-hidden animate-[fadeIn_0.5s_ease-out]">
+            <div className="flex justify-between items-start mb-6 pb-6 border-b border-gray-100">
+              <h3 className="text-2xl font-bold text-text-primary">{selectedHospital.name}</h3>
+              <button className="text-gray-400 hover:text-gray-600 transition-colors p-1" onClick={handleClearSelection}>
+                <span className="text-2xl leading-none">×</span>
               </button>
             </div>
-            <div className={styles.detailContent}>
-              <div className={styles.detailRow}>
-                <span className={styles.detailLabel}>주소</span>
-                <span className={styles.detailValue}>{selectedHospital.address}</span>
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
+                <span className="text-sm font-semibold text-text-secondary w-20 flex-shrink-0">주소</span>
+                <span className="text-text-primary font-medium">{selectedHospital.address}</span>
               </div>
-              <div className={styles.detailRow}>
-                <span className={styles.detailLabel}>전화번호</span>
-                <span className={styles.detailValue}>{selectedHospital.phone}</span>
+              <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
+                <span className="text-sm font-semibold text-text-secondary w-20 flex-shrink-0">전화번호</span>
+                <span className="text-text-primary font-medium">{selectedHospital.phone}</span>
               </div>
-              <div className={styles.detailStats}>
-                <div className={styles.statItem}>
-                  <div className={styles.statValue}>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 pt-6 border-t border-gray-100 bg-gray-50/50 rounded-2xl p-4">
+                <div className="text-center p-2">
+                  <div className="text-2xl font-bold text-primary mb-1">
                     {selectedHospital.registeredCount.toLocaleString()}
                   </div>
-                  <div className={styles.statLabel}>등록된 진료내역서</div>
+                  <div className="text-xs text-text-secondary font-medium">등록된 진료내역서</div>
                 </div>
-                <div className={styles.statItem}>
-                  <div className={styles.statValue}>
+                <div className="text-center p-2 border-t md:border-t-0 md:border-l border-gray-200">
+                  <div className="text-2xl font-bold text-primary mb-1">
                     {selectedHospital.userCount.toLocaleString()}
                   </div>
-                  <div className={styles.statLabel}>사용자 수</div>
+                  <div className="text-xs text-text-secondary font-medium">사용자 수</div>
                 </div>
-                <div className={styles.statItem}>
-                  <div className={styles.statValue}>
+                <div className="text-center p-2 border-t md:border-t-0 md:border-l border-gray-200">
+                  <div className="text-lg font-bold text-text-primary mb-1 mt-1">
                     {selectedHospital.lastUpdated}
                   </div>
-                  <div className={styles.statLabel}>최종 업데이트</div>
+                  <div className="text-xs text-text-secondary font-medium">최종 업데이트</div>
                 </div>
               </div>
             </div>
@@ -320,4 +323,3 @@ export default function HospitalSearchSection() {
     </section>
   )
 }
-
