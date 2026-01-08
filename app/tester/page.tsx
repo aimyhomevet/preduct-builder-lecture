@@ -22,7 +22,7 @@ export default function TesterPage() {
           <h2 className={styles.sectionTitle}>다운로드</h2>
           <div className={styles.downloadButtons}>
             <a
-              href="https://s3.ap-northeast-2.amazonaws.com/www.nawaplay.com/myhomevet-ai/app-myhomevet-ai-debug_260105.apk"
+              href="https://s3.ap-northeast-2.amazonaws.com/www.nawaplay.com/myhomevet-ai/app-myhomevet-ai-debug_260108.apk"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.downloadButton}
@@ -34,7 +34,7 @@ export default function TesterPage() {
               </span>
               <div>
                 <div className={styles.downloadLabel}>Android</div>
-                <div className={styles.downloadSubtext}>APK 다운로드 (ver 2026.01.05)</div>
+                <div className={styles.downloadSubtext}>APK 다운로드 (ver 2026.01.08)</div>
               </div>
             </a>
             <a
@@ -50,7 +50,7 @@ export default function TesterPage() {
               </span>
               <div>
                 <div className={styles.downloadLabel}>iOS</div>
-                <div className={styles.downloadSubtext}>TestFlight 참여 (ver 2026.01.05)</div>
+                <div className={styles.downloadSubtext}>TestFlight 참여 (ver 2026.01.08)</div>
               </div>
             </a>
           </div>
