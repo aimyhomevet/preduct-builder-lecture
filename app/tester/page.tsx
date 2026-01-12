@@ -86,20 +86,19 @@ export default function TesterPage() {
             </p>
           </div>
 
-          <div className={styles.feedbackBox}>
+          <div className={`${styles.feedbackBox} ${styles.highlightFeedbackBox}`}>
             <h3 className={styles.feedbackTitle}>4. 설문지 작성</h3>
-            <p className={styles.feedbackRequirement}>필수</p>
+            <p className={styles.feedbackRequirement} style={{ fontWeight: 800, fontSize: '15px' }}>필수</p>
             <p className={styles.feedbackDescription}>
-              앱 사용 경험에 대한 설문지를 작성해 주세요.
+              앱 사용 경험에 대한 설문지를 꼭 작성해 주세요. 여러분의 의견이 큰 도움이 됩니다.
               <br />
               <a
                 href="https://docs.google.com/forms/d/e/1FAIpQLSeftQqWZThIudpUTebCEhCYAOmFmM6Ldv4YtXCouL2-A1qkeA/viewform"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.mapLink}
-                style={{ marginTop: '8px', fontWeight: 600 }}
+                className={styles.surveyButton}
               >
-                설문지 바로가기 &gt;
+                지금 바로 설문 참여하기
               </a>
             </p>
           </div>
