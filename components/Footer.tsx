@@ -50,8 +50,8 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row flex-wrap gap-[6px] md:gap-[12px] mb-[8px]">
             <span>주소: 서울특별시 강서구 화곡로 416, 628호(등촌동, 가양역 더스카이밸리5차 지식산업센터)</span>
             <span>대표자명: 이동근</span>
-            <span>사업자등록번호: 618-02-75970</span>
-            <span>위치정보관리책임자: 이동근</span>
+            <span>사업자등록번호: 635-87-03634</span>
+            <span>개인정보관리책임자: 이강호</span>
           </div>
           <div className="flex flex-col md:flex-row flex-wrap gap-[6px] md:gap-[12px] mb-[8px]">
             <a href="#" aria-label="사업자정보확인" className="text-[#CCCCCC] transition-colors duration-200 hover:text-primary">사업자정보확인</a>
