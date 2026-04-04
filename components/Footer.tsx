@@ -46,7 +46,7 @@ export default function Footer() {
         </div>
 
         <div className="text-[13px] leading-[1.8] text-[#999999]">
-          <p className="font-semibold text-white mb-[12px] text-[14px]">마이홈벳AI</p>
+          <p className="font-semibold text-white mb-[12px] text-[14px]">주식회사 마이홈벳AI</p>
           <div className="flex flex-col md:flex-row flex-wrap gap-[6px] md:gap-[12px] mb-[8px]">
             <span>주소: 서울특별시 강서구 화곡로 416, 628호(등촌동, 가양역 더스카이밸리5차 지식산업센터)</span>
             <span>대표자명: 이동근</span>
